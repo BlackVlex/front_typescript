@@ -1,0 +1,40 @@
+:root {
+  --text: #2c3e50;
+  --text-h: #1a252f;
+  --bg: #ffffff;
+  --border: #e5e4e7;
+
+  font: 16px/145% system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: #f8f9fa;
+}
+
+h1 {
+  font-size: 36px;
+  letter-spacing: -0.5px;
+}
+
+p {
+  margin: 0;
+}
