@@ -1,0 +1,16 @@
+{
+  "name": "front-typescript",
+  "private": true,
+  "workspaces": [
+    "pz 9/product-catalog/frontend",
+    "pz 9/product-catalog/backend"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=product-catalog && npm run dev --workspace=product-catalog-backend",
+    "dev:frontend": "npm run dev --workspace=product-catalog",
+    "dev:backend": "npm run dev --workspace=product-catalog-backend",
+    "build": "npm run build --workspace=product-catalog",
+    "lint": "npm run lint --workspace=product-catalog",
+    "preview": "npm run preview --workspace=product-catalog"
+  }
+}

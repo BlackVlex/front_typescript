@@ -1,13 +1,20 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import productsRouter from "./routes/products.routes.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const frontendDistPath = path.resolve(__dirname, "../frontend/dist");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("Product Catalog API");
+app.get("/api", (req, res) => {
+  res.status(200).json({ message: "Product Catalog API" });
 });
 
 app.use("/api/products", productsRouter);
@@ -17,6 +24,21 @@ app.use("/api", (req, res) => {
     error: "Маршрут не найден",
   });
 });
+
+if (fs.existsSync(frontendDistPath)) {
+  app.use(express.static(frontendDistPath));
+
+  app.use((req, res, next) => {
+    if (req.method !== "GET" || req.path.startsWith("/api")) {
+      return next();
+    }
+    res.sendFile(path.join(frontendDistPath, "index.html"));
+  });
+} else {
+  app.get("/", (req, res) => {
+    res.send("Product Catalog API");
+  });
+}
 
 app.use((err, req, res, next) => {
   if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
